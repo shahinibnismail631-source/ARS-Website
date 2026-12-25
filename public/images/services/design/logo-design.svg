@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#000000"/>
+  <!-- Construction grid -->
+  <g stroke="#7E3BED" stroke-opacity=".35"><path d="M0 60h540M0 120h540M0 180h540M0 240h540M0 300h540M0 360h540M0 420h540M0 480h540M0 540h540M60 0v600M120 0v600M180 0v600M240 0v600M300 0v600M360 0v600M420 0v600M480 0v600"/></g>
+  <g stroke="#7E3BED" stroke-width="2"><circle cx="270" cy="300" r="240"/><circle cx="270" cy="300" r="180"/><path d="M30 540 510 60" stroke-dasharray="8 8"/></g>
+  <!-- The mark -->
+  <rect x="120" y="360" width="80" height="120" fill="#FFFFFF"/><rect x="230" y="240" width="80" height="240" fill="#FFFFFF"/><rect x="340" y="120" width="80" height="360" fill="#C6FF34"/>
+  <g fill="#000000" stroke="#C6FF34" stroke-width="3"><path d="M114 354h12v12h-12zM194 354h12v12h-12zM224 234h12v12h-12zM304 234h12v12h-12zM334 114h12v12h-12zM414 114h12v12h-12zM414 474h12v12h-12zM114 474h12v12h-12z"/></g>
+  <!-- Variations -->
+  <defs><g id="m"><path d="M0 40h18v26H0zM25 20h18v46H25zM50 0h18v66H50z"/></g></defs>
+  <rect x="560" y="40" width="200" height="156" rx="10" fill="#FFFFFF"/><use href="#m" x="626" y="85" fill="#000000"/>
+  <rect x="560" y="222" width="200" height="156" rx="10" fill="#7E3BED"/><use href="#m" x="626" y="267" fill="#FFFFFF"/>
+  <rect x="560" y="404" width="200" height="156" rx="10" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="3"/><use href="#m" x="588" y="449" fill="#C6FF34"/><path d="M676 470h60M676 496h40" stroke="#FFFFFF" stroke-width="12"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" fill="none">
+  <defs>
+    <radialGradient id="g"><stop stop-color="#7E3BED" stop-opacity=".75"/><stop offset="1" stop-color="#7E3BED" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="500" fill="#000000"/>
+  <circle cx="920" cy="250" r="330" fill="url(#g)"/>
+  <!-- A question -->
+  <path d="M270 50h260a24 24 0 0 1 24 24v44a24 24 0 0 1-24 24H270a24 24 0 0 1-24-24V74a24 24 0 0 1 24-24z" fill="#7E3BED"/>
+  <path d="M280 86h220M280 108h140" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <!-- An answer that cites the brand -->
+  <rect x="60" y="176" width="494" height="274" rx="18" fill="#000000" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="2"/>
+  <path d="M94 216h400M94 244h424M94 272h300" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="8" stroke-linecap="round"/>
+  <rect x="408" y="256" width="110" height="32" rx="16" fill="#C6FF34"/><path d="M430 272h66" stroke="#000000" stroke-width="7" stroke-linecap="round"/>
+  <path d="M94 300h380" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="8" stroke-linecap="round"/>
+  <path d="M94 340h426" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="2"/>
+  <rect x="94" y="366" width="126" height="52" rx="10" stroke="#C6FF34" stroke-width="3"/><circle cx="118" cy="392" r="8" fill="#C6FF34"/><path d="M138 392h58" stroke="#C6FF34" stroke-width="7" stroke-linecap="round"/>
+  <rect x="236" y="366" width="126" height="52" rx="10" stroke="#7E3BED" stroke-width="3"/><circle cx="260" cy="392" r="8" fill="#7E3BED"/><path d="M280 392h58" stroke="#7E3BED" stroke-width="7" stroke-linecap="round"/>
+  <rect x="378" y="366" width="126" height="52" rx="10" stroke="#7E3BED" stroke-width="3"/><circle cx="402" cy="392" r="8" fill="#7E3BED"/><path d="M422 392h58" stroke="#7E3BED" stroke-width="7" stroke-linecap="round"/>
+  <!-- The brand as a connected entity -->
+  <path d="M554 272C660 272 720 250 856 250" stroke="#C6FF34" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/>
+  <path d="M920 250 760 110M920 250l30-180M920 250l200-110M920 250l210 90M920 250l20 190M920 250 750 400" stroke="#7E3BED" stroke-width="4"/>
+  <path d="M760 110 950 70l170 70 10 200-190 100-190-40" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="2"/>
+  <g fill="#000000" stroke="#7E3BED" stroke-width="5"><circle cx="760" cy="110" r="28"/><circle cx="950" cy="70" r="24"/><circle cx="1120" cy="140" r="30"/><circle cx="1130" cy="340" r="26"/><circle cx="940" cy="440" r="28"/><circle cx="750" cy="400" r="24"/></g>
+  <g fill="#FFFFFF"><circle cx="760" cy="110" r="9"/><circle cx="950" cy="70" r="8"/><circle cx="1120" cy="140" r="10"/><circle cx="1130" cy="340" r="8"/><circle cx="940" cy="440" r="9"/><circle cx="750" cy="400" r="8"/></g>
+  <circle cx="920" cy="250" r="66" fill="#C6FF34"/>
+  <path d="M896 276v-18M920 276v-34M944 276v-52" stroke="#000000" stroke-width="14"/>
+</svg>

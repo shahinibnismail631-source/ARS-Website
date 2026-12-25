@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#000000"/>
+  <!-- Content calendar -->
+  <rect x="60" y="70" width="580" height="470" rx="16" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="3"/>
+  <path d="M60 136h580" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="3"/>
+  <path d="M92 104h130" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+  <path d="m566 92-12 12 12 12m30-24 12 12-12 12" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#FFFFFF" stroke-opacity=".18" stroke-width="2"><path d="M176 136v404M292 136v404M408 136v404M524 136v404M60 237h580M60 338h580M60 439h580"/></g>
+  <g fill="#7E3BED"><rect x="72" y="150" width="92" height="75" rx="8"/><rect x="304" y="150" width="92" height="75" rx="8"/><rect x="188" y="251" width="92" height="75" rx="8"/><rect x="536" y="251" width="92" height="75" rx="8"/><rect x="72" y="352" width="92" height="75" rx="8"/><rect x="420" y="352" width="92" height="75" rx="8"/><rect x="304" y="453" width="92" height="75" rx="8"/></g>
+  <g fill="#C6FF34"><rect x="536" y="150" width="92" height="75" rx="8"/><rect x="304" y="352" width="92" height="75" rx="8"/><rect x="536" y="453" width="92" height="75" rx="8"/></g>
+  <!-- Formats: image, video, text, carousel -->
+  <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="m90 208 20-24 16 16 10-10 14 18"/><path d="M322 172h56M322 188h56M322 204h34"/><path d="m224 272 22 16-22 17z" fill="#FFFFFF"/><path d="M556 272h52M556 288h52M556 304h30"/><path d="m108 373 22 16-22 17z" fill="#FFFFFF"/><path d="m438 410 20-24 16 16 10-10 14 18"/><path d="M322 474h56M322 490h56M322 506h34"/></g>
+  <g stroke="#000000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="m572 171 22 16-22 17z" fill="#000000"/><path d="m322 410 20-24 16 16 10-10 14 18"/><rect x="556" y="474" width="24" height="32" rx="3"/><rect x="586" y="474" width="24" height="32" rx="3"/></g>
+  <!-- Conversation -->
+  <path d="M604 40h130a22 22 0 0 1 22 22v60a22 22 0 0 1-22 22h-86l-34 30v-30h-10a22 22 0 0 1-22-22V62a22 22 0 0 1 22-22z" fill="#C6FF34" stroke="#000000" stroke-width="8"/>
+  <path d="M670 118c-30-18-38-32-32-44 7-13 25-12 32 2 7-14 25-15 32-2 6 12-2 26-32 44z" fill="#000000"/>
+  <path d="M660 390h76a20 20 0 0 1 20 20v40a20 20 0 0 1-20 20h-6v26l-30-26h-40a20 20 0 0 1-20-20v-40a20 20 0 0 1 20-20z" fill="#7E3BED" stroke="#000000" stroke-width="8"/>
+  <path d="M666 420h64M666 440h40" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+</svg>

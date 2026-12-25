@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7E3BED"/><stop offset="1" stop-color="#7E3BED" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="#000000"/>
+  <!-- Rising visibility -->
+  <g fill="url(#b)">
+    <rect x="470" y="430" width="50" height="170"/><rect x="532" y="370" width="50" height="230"/><rect x="594" y="290" width="50" height="310"/><rect x="656" y="190" width="50" height="410"/><rect x="718" y="80" width="50" height="520"/>
+  </g>
+  <path d="M470 430h50M532 370h50M594 290h50M656 190h50" stroke="#7E3BED" stroke-width="4"/>
+  <path d="M718 80h50" stroke="#C6FF34" stroke-width="6"/>
+  <!-- Results page -->
+  <rect x="50" y="70" width="500" height="460" rx="14" fill="#000000" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2"/>
+  <rect x="82" y="102" width="436" height="58" rx="29" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="116" cy="129" r="11" stroke="#C6FF34" stroke-width="4"/><path d="m124 137 10 10" stroke="#C6FF34" stroke-width="4" stroke-linecap="round"/>
+  <path d="M152 131h180" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M350 118v26" stroke="#C6FF34" stroke-width="3"/>
+  <rect x="82" y="190" width="436" height="112" rx="10" fill="#C6FF34"/>
+  <path d="M106 220h210" stroke="#000000" stroke-width="14" stroke-linecap="round"/><path d="M106 250h360M106 274h270" stroke="#000000" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+  <path d="M470 232v-22m0 0-9 9m9-9 9 9" stroke="#000000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke-linecap="round">
+    <path d="M106 338h170" stroke="#7E3BED" stroke-width="12"/><path d="M106 364h330M106 384h240" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="6"/>
+    <path d="M106 428h140" stroke="#7E3BED" stroke-opacity=".7" stroke-width="12"/><path d="M106 454h300M106 474h200" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="6"/>
+  </g>
+</svg>

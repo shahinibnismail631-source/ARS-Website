@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs><g id="m"><path d="M0 60h26v40H0zM37 30h26v70H37zM74 0h26v100H74z"/></g></defs>
+  <rect width="800" height="600" fill="#000000"/>
+  <!-- Mark -->
+  <rect x="40" y="40" width="270" height="250" rx="12" fill="#7E3BED"/><use href="#m" x="125" y="115" fill="#FFFFFF"/>
+  <!-- Palette -->
+  <rect x="330" y="40" width="100" height="250" rx="12" fill="#C6FF34"/><rect x="450" y="40" width="100" height="250" rx="12" fill="#FFFFFF"/><rect x="570" y="40" width="190" height="250" rx="12" fill="#000000" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="3"/>
+  <g stroke-width="7" stroke-linecap="round"><path d="M352 262h44" stroke="#000000"/><path d="M472 262h44" stroke="#000000"/><path d="M592 262h44" stroke="#FFFFFF"/></g>
+  <!-- Type -->
+  <rect x="40" y="310" width="270" height="250" rx="12" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="3"/>
+  <path d="m80 460 48-116 48 116M96 424h64" stroke="#FFFFFF" stroke-width="20" stroke-linejoin="bevel"/>
+  <circle cx="225" cy="427" r="28" stroke="#FFFFFF" stroke-width="18"/><path d="M256 390v72" stroke="#FFFFFF" stroke-width="18"/>
+  <path d="M74 502h200" stroke="#FFFFFF" stroke-width="10"/><path d="M74 528h140" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="6"/>
+  <!-- Social templates sharing one system -->
+  <g>
+    <rect x="330" y="310" width="135" height="250" rx="12" fill="#7E3BED"/><circle cx="420" cy="370" r="28" fill="#C6FF34"/><path d="M330 560v-60h45v-34h45v-34h45v116a12 12 0 0 1-12 12z" fill="#000000" fill-opacity=".5"/><path d="M350 346h30M350 364h20" stroke="#FFFFFF" stroke-width="9"/>
+    <rect x="485" y="310" width="135" height="250" rx="12" fill="#C6FF34"/><circle cx="575" cy="370" r="28" fill="#7E3BED"/><path d="M485 560v-60h45v-34h45v-34h45v116a12 12 0 0 1-12 12z" fill="#000000"/><path d="M505 346h30M505 364h20" stroke="#000000" stroke-width="9"/>
+    <rect x="640" y="310" width="120" height="250" rx="12" fill="#FFFFFF"/><circle cx="716" cy="370" r="28" fill="#7E3BED"/><path d="M640 560v-60h40v-34h40v-34h40v116a12 12 0 0 1-12 12z" fill="#000000"/><path d="M658 346h28M658 364h18" stroke="#000000" stroke-width="9"/>
+  </g>
+</svg>

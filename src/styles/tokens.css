@@ -1,0 +1,83 @@
+/*
+ * ARS Digital design tokens: the single source for colour, type, radius and motion.
+ * Tailwind's default palette is cleared, so only the four brand colours exist.
+ * For softer tones use opacity (text-white/70, border-white/15), never a new colour.
+ */
+@theme static {
+  --color-*: initial;
+  --color-black: #000000;
+  --color-purple: #7e3bed;
+  --color-white: #ffffff;
+  --color-lime: #c6ff34;
+
+  /* --font-inter is set by src/lib/fonts.ts from the supplied Inter file. */
+  --font-sans: var(--font-inter, "Inter"), "Segoe UI", system-ui,
+    sans-serif;
+
+  --text-hero: clamp(2.75rem, 1.2rem + 7.2vw, 8rem);
+  --text-hero--line-height: 0.95;
+  --text-hero--letter-spacing: -0.04em;
+  --text-hero--font-weight: 700;
+  --text-display: clamp(2.25rem, 1rem + 5.2vw, 6.25rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 800;
+  --text-title: clamp(2.5rem, 1.6rem + 4.2vw, 5.5rem);
+  --text-title--line-height: 1;
+  --text-title--letter-spacing: -0.035em;
+  --text-title--font-weight: 700;
+  --text-heading: clamp(1.75rem, 1.3rem + 2vw, 3.25rem);
+  --text-heading--line-height: 1.08;
+  --text-heading--letter-spacing: -0.025em;
+  --text-heading--font-weight: 700;
+  --text-subheading: clamp(1.25rem, 1.15rem + 0.5vw, 1.625rem);
+  --text-subheading--line-height: 1.25;
+  --text-subheading--letter-spacing: -0.015em;
+  --text-subheading--font-weight: 700;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+
+  --radius-card: 0.5rem;
+
+  --ease-rise: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-page-enter: page-enter 0.5s var(--ease-rise) backwards;
+  --animate-rise: rise 0.8s var(--ease-rise) backwards;
+
+  --animate-lift: lift 1s var(--ease-rise) backwards;
+  --animate-drift: drift 16s ease-in-out infinite alternate;
+
+  @keyframes lift {
+    from {
+      transform: translateY(110%);
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translate(-6%, 4%) scale(1);
+    }
+    to {
+      transform: translate(8%, -6%) scale(1.15);
+    }
+  }
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: scaleY(0);
+    }
+  }
+}
+
+:root {
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section: clamp(4rem, 9vw, 8.5rem);
+  --header-height: 5rem;
+  --layer-menu: 40;
+  --layer-header: 50;
+  --layer-skip: 60;
+  --layer-cursor: 100;
+}
