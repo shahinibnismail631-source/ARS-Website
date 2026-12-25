@@ -36,6 +36,7 @@ The design is built around one idea, **RISE**: climbing steps, a black, purple, 
 | Lucide React | Icons |
 | React Markdown | Turns article files into pages |
 | Sharp | Prepares artwork for share pictures |
+| Vinext, Vite and the Cloudflare tools | Package the finished website for Cloudflare Workers |
 
 It needs Node.js to run and nothing else. No AI tool, subscription or online editor is involved.
 
@@ -50,7 +51,7 @@ It needs Node.js to run and nothing else. No AI tool, subscription or online edi
 
 ## 1. Install Node.js
 
-1. Go to https://nodejs.org and download the **LTS** version. This project needs version 20.9 or newer.
+1. Go to https://nodejs.org and download the **LTS** version. This project needs version 22.19 or newer.
 2. Run the installer and keep the suggested settings.
 3. Open a new terminal and check it. Each command should print a version number:
 
@@ -130,6 +131,7 @@ A large section heading that is not in `src/data` is in its section file. In VS 
 | `content/blog` | Articles |
 | `public` | Images and fonts |
 | `docs/LAUNCH.md` | Hosting, domain, Search Console, Analytics and AI crawlers |
+| `cloudflare.config.ts`, `vite.config.ts`, `public/_headers`, `scripts/worker-files.ts` | Cloudflare Workers settings |
 
 ## 6. Replace images and the logo
 
@@ -309,14 +311,16 @@ You can do the same with the **Source Control** button in VS Code.
 ## 14. Deploy updates
 
 The first launch, including the domain, is explained in [docs/LAUNCH.md](docs/LAUNCH.md).
-After that, a host such as Vercel builds and publishes the website each time you push to `main`:
+After that, Cloudflare Workers builds and publishes the website each time you push to `main`:
 
 1. Run `npm run build` on your computer.
 2. Commit and push (step 13).
-3. Wait for the host to show that the deployment is ready, then look at the live page.
+3. Wait for Cloudflare to show that the deployment is ready, then look at the live page.
 
-If the build fails, the previous version stays online. To undo a change, choose an earlier deployment in the host's dashboard.
-Environment variables are set at the host, not on GitHub. Deploy again after changing one.
+To try the Cloudflare version on your computer first, run `npm run build:vinext`, then `npm run start:vinext`.
+
+If the build fails, the previous version stays online. To undo a change, choose an earlier deployment in the Cloudflare dashboard.
+Environment variables are set in Cloudflare as build variables, not on GitHub. Deploy again after changing one.
 
 ## If something goes wrong
 

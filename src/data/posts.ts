@@ -1,7 +1,6 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { cache } from "react";
 import { parse } from "yaml";
+import { hasPublicFile, readArticles } from "@/lib/project-files";
 import { slugify } from "@/lib/slugify";
 import { blogCategories, type BlogCategoryId } from "./blog";
 import type { Faq } from "./faqs";
@@ -36,15 +35,14 @@ export type Post = {
   readingMinutes: number;
 };
 
-const folder = join(process.cwd(), "content", "blog");
 const serviceIds = serviceCategories.flatMap(({ services }) => services.map(({ id }) => id));
 const isDate = (value: unknown) => /^\d{4}-\d{2}-\d{2}$/.test(String(value)) && !Number.isNaN(Date.parse(String(value)));
 
-function readPost(file: string): Post {
+function readPost({ file, source: raw }: { file: string; source: string }): Post {
   const fail = (problem: string): never => {
     throw new Error(`content/blog/${file}: ${problem}`);
   };
-  const source = readFileSync(join(folder, file), "utf8").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  const source = raw.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
   const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source);
   if (!match) return fail("the settings must sit between two --- lines at the top");
   const data = parse(match[1]);
@@ -56,7 +54,7 @@ function readPost(file: string): Post {
   for (const id of data.services ?? []) if (!serviceIds.includes(id)) fail(`unknown service "${id}"`);
   if (!data.draft && !isDate(data.publishedAt)) fail('"publishedAt" needs a date such as 2027-01-15');
   if (data.updatedAt && !isDate(data.updatedAt)) fail('"updatedAt" needs a date such as 2027-01-15');
-  if (!existsSync(join(process.cwd(), "public", data.cover))) fail(`the picture public${data.cover} does not exist`);
+  if (!hasPublicFile(data.cover)) fail(`the picture public${data.cover} does not exist`);
 
   const headings = [...body.replace(/```[\s\S]*?```/g, "").matchAll(/^(##|###) (.+)$/gm)].map(([, marks, raw]) => {
     const text = raw.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*_`]/g, "").trim();
@@ -93,9 +91,7 @@ function readPost(file: string): Post {
 
 /** Newest first, drafts last. Drafts are included in development only. */
 export const getPosts = cache((): Post[] => {
-  const all = readdirSync(folder)
-    .filter((file) => file.endsWith(".md") && file !== "README.md")
-    .map(readPost);
+  const all = readArticles().map(readPost);
   for (const post of all) {
     const missing = post.related.find((slug) => !all.some((item) => item.slug === slug));
     if (missing) throw new Error(`content/blog/${post.slug}.md: related article "${missing}" does not exist`);

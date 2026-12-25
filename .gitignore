@@ -16,3 +16,10 @@ npm-debug.log*
 # Exported copies and editor or assistant settings.
 *.zip
 /.claude
+
+# Cloudflare Workers build files.
+/dist/
+.vinext/
+.cloudflare/
+.wrangler/
+.dev.vars*

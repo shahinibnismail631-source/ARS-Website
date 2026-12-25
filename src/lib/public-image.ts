@@ -1,5 +1,4 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { hasPublicFile } from "@/lib/project-files";
 
 /**
  * Returns the path if the file exists under /public, otherwise null, so a page can
@@ -7,5 +6,5 @@ import { join } from "node:path";
  * Checked when the site is built: rebuild after adding or removing a file.
  */
 export function publicImage(path: `/images/${string}`) {
-  return existsSync(join(process.cwd(), "public", path)) ? path : null;
+  return hasPublicFile(path) ? path : null;
 }

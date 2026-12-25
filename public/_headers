@@ -1,0 +1,10 @@
+# Used by Cloudflare only. All other headers are in next.config.ts.
+
+# Share pictures.
+/social/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  X-Content-Type-Options: nosniff
+
+# Script and style files have a new name whenever they change, so browsers can keep them.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

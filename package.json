@@ -4,7 +4,7 @@
   "private": true,
   "description": "The ARS Digital website by Abdul Rahman Shahin",
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "predev": "node scripts/clean.mjs",
@@ -13,27 +13,42 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "build:vinext": "npm run build && vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "npm run build:vinext && vinext-cloudflare deploy --skip-build"
   },
   "dependencies": {
+    "@vinext/cloudflare": "^1.5.1",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "^10.1.0",
+    "react-server-dom-webpack": "^19.3.1",
     "remark-gfm": "^4.0.1",
     "sharp": "^0.35.6",
+    "vinext": "^1.4.9",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "cf": "^1.4.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.0"
+    "typescript": "~6.0.0",
+    "vite": "^8.4.6"
+  },
+  "type": "module",
+  "overrides": {
+    "fflate": "0.7.5"
   }
 }

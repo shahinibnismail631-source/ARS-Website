@@ -50,7 +50,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.publishedAt ?? undefined,
       modifiedTime: post.updatedAt ?? post.publishedAt ?? undefined,
       authors: [`${site.url}${author.href}`],
-      section: postCategories(post)[0].label,
     },
   });
 }
@@ -92,6 +91,8 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <>
+      {/* Written here because the Cloudflare build leaves it out of the metadata. */}
+      <meta property="article:section" content={postCategories(post)[0].label} />
       {!post.draft && <JsonLd data={structuredData} />}
       <article>
         <header className="border-b border-white/15">

@@ -7,22 +7,64 @@ Follow "13. Push changes to GitHub" in the main README. Choose a **private** rep
 `.env.local`, `node_modules`, `.next` and `portfolio-originals` are left out on purpose. Keep your own backup of
 `portfolio-originals`, because GitHub will not have it.
 
-## 2. Host it
+## 2. Host it on Cloudflare Workers
 
-These steps use Vercel, which is made by the same company as Next.js. Any host that runs Next.js 16 works.
+The project is set up for Cloudflare Workers with Vinext, the tool Cloudflare recommends for Next.js. Vinext is still in beta,
+so test the Cloudflare version after every package update (see "Test it on your computer" below).
 
-1. Sign in to Vercel with GitHub, choose **Add New > Project** and import the repository.
-2. Keep the detected settings (Next.js, `npm run build`).
-3. Add the environment variables you need (section 4), then deploy.
+### Connect GitHub
 
-Check the host's current plan rules before launch. A free plan may not allow business websites.
+1. Push the project to GitHub. Create a free account at https://dash.cloudflare.com and confirm your email.
+2. Open **Workers & Pages > Create application > GitHub**. Sign in to GitHub and allow access to this repository only.
+3. Choose the repository and fill in:
+
+| Setting | Value |
+| --- | --- |
+| Name | `ars-digital` (must match `name` in `cloudflare.config.ts`) |
+| Production branch | `main` |
+| Build command | `npm run build:vinext` |
+| Deploy command | `npx vinext-cloudflare deploy --skip-build` |
+| Root directory | leave as it is |
+| Preview builds for other branches | off |
+
+   Replace the suggested `npx wrangler deploy`. It is for a different kind of project and will not work here.
+4. Add the build variables you need (section 4). They must be **build** variables, because the pages are made during the build.
+5. Choose **Save and Deploy**. When the build log ends without an error, open the `workers.dev` address it shows.
+6. Check the home page, a blog article, a picture, a wrong address (it should show the 404 page) and the contact form.
+
+If you want a preview for each branch later, turn on preview builds with the command `npx cf previews deploy`.
+
+### Test it on your computer
+
+```
+npm run build:vinext
+npm run start:vinext
+```
+
+The second command shows the address to open. This runs the finished website in Cloudflare's own runtime.
+For everyday work keep using `npm run dev`.
+
+### Limits of the free plan
+
+100,000 requests a day, 10 ms of processing for each request, and 5,000 different resized pictures a month.
+Check the current numbers in the Cloudflare dashboard before launch.
+
+### Another host
+
+Any host that runs Next.js 16 also works, with `npm run build` and `npm run start`. The Cloudflare files are then ignored.
 
 ## 3. Connect the domain
 
-1. In the project's **Settings > Domains**, add `shahinismail.com` and `www.shahinismail.com`.
-2. Make `shahinismail.com` the main address and set `www` to redirect to it permanently (301 or 308).
-3. At the company where you bought the domain, add the DNS records the host shows you. Do not remove email (MX) records.
-4. Wait for the certificate, then check that all four of these end at `https://shahinismail.com`:
+1. In Cloudflare choose **Add a domain**, enter `shahinismail.com` and pick the free plan.
+2. Check that every DNS record was copied, above all the email (MX and TXT) records.
+3. At the company where you bought the domain, replace the nameservers with the two Cloudflare gives you.
+   Wait until Cloudflare shows the domain as **Active**.
+4. Open **Workers & Pages > ars-digital > Settings > Domains & Routes > Add > Custom Domain** and add `shahinismail.com`.
+   If Cloudflare says a record already exists, remove the old A or CNAME record for `shahinismail.com` first. Never remove MX records.
+5. For `www`, add a DNS record: type `AAAA`, name `www`, address `100::`, proxy on. Then open **Rules > Redirect Rules**
+   and use the **Redirect from WWW to root** template with status 301.
+6. Turn on **SSL/TLS > Edge Certificates > Always Use HTTPS**.
+7. Check that all four of these end at `https://shahinismail.com`:
    `http://shahinismail.com`, `https://shahinismail.com`, `http://www.shahinismail.com`, `https://www.shahinismail.com`.
 
 The canonical addresses, sitemap and shared-link pictures already use `https://shahinismail.com`. The domain is set once, in `src/data/site.ts`.
@@ -31,7 +73,8 @@ If you rename a page later, add a permanent redirect from the old address in `ne
 
 ## 4. Environment variables
 
-All are optional. For your own computer, copy `.env.example` to `.env.local`. For the live site, add them at the host and deploy again.
+All are optional. For your own computer, copy `.env.example` to `.env.local`. For the live site, add them in Cloudflare
+under **Settings > Build > Build variables and secrets**, then deploy again.
 
 | Name | Purpose |
 | --- | --- |

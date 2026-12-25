@@ -15,7 +15,7 @@ type PageMeta = {
   /** Lets readers and apps find the blog's RSS feed from this page. */
   feed?: boolean;
   /** Set for blog articles only. */
-  article?: { publishedTime?: string; modifiedTime?: string; authors: string[]; section: string };
+  article?: { publishedTime?: string; modifiedTime?: string; authors: string[] };
 };
 
 /** Consistent title, canonical and social metadata for every page. */
