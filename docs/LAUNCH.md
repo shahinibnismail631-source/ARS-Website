@@ -1,4 +1,4 @@
-# Launch guide for shahinismail.com
+# Launch guide for arsdigi.live
 
 ## 1. Put the project on GitHub
 
@@ -55,19 +55,19 @@ Any host that runs Next.js 16 also works, with `npm run build` and `npm run star
 
 ## 3. Connect the domain
 
-1. In Cloudflare choose **Add a domain**, enter `shahinismail.com` and pick the free plan.
+1. In Cloudflare choose **Add a domain**, enter `arsdigi.live` and pick the free plan.
 2. Check that every DNS record was copied, above all the email (MX and TXT) records.
 3. At the company where you bought the domain, replace the nameservers with the two Cloudflare gives you.
    Wait until Cloudflare shows the domain as **Active**.
-4. Open **Workers & Pages > ars-digital > Settings > Domains & Routes > Add > Custom Domain** and add `shahinismail.com`.
-   If Cloudflare says a record already exists, remove the old A or CNAME record for `shahinismail.com` first. Never remove MX records.
+4. Open **Workers & Pages > ars-digital > Settings > Domains & Routes > Add > Custom Domain** and add `arsdigi.live`.
+   If Cloudflare says a record already exists, remove the old A or CNAME record for `arsdigi.live` first. Never remove MX records.
 5. For `www`, add a DNS record: type `AAAA`, name `www`, address `100::`, proxy on. Then open **Rules > Redirect Rules**
    and use the **Redirect from WWW to root** template with status 301.
 6. Turn on **SSL/TLS > Edge Certificates > Always Use HTTPS**.
-7. Check that all four of these end at `https://shahinismail.com`:
-   `http://shahinismail.com`, `https://shahinismail.com`, `http://www.shahinismail.com`, `https://www.shahinismail.com`.
+7. Check that all four of these end at `https://arsdigi.live`:
+   `http://arsdigi.live`, `https://arsdigi.live`, `http://www.arsdigi.live`, `https://www.arsdigi.live`.
 
-The canonical addresses, sitemap and shared-link pictures already use `https://shahinismail.com`. The domain is set once, in `src/data/site.ts`.
+The canonical addresses, sitemap and shared-link pictures already use `https://arsdigi.live`. The domain is set once, in `src/data/site.ts`.
 
 If you rename a page later, add a permanent redirect from the old address in `next.config.ts` (`redirects`).
 
@@ -87,10 +87,10 @@ Names that start with `NEXT_PUBLIC_` can be seen by visitors, so never put a pas
 
 ## 5. Google Search Console
 
-1. Go to https://search.google.com/search-console and add a **Domain** property for `shahinismail.com`.
+1. Go to https://search.google.com/search-console and add a **Domain** property for `arsdigi.live`.
 2. Add the TXT record it gives you at your domain company, then press Verify. This covers http, https and www.
    (With a **URL prefix** property instead, use `GOOGLE_SITE_VERIFICATION`.)
-3. Open **Sitemaps** and submit `https://shahinismail.com/sitemap.xml`.
+3. Open **Sitemaps** and submit `https://arsdigi.live/sitemap.xml`.
 4. Use **URL Inspection** on the home page, `/services` and your best article, then **Request indexing**.
 5. Look at **Page indexing** and **Core Web Vitals** after a few weeks. A new site has no field data at first.
 
@@ -101,7 +101,7 @@ Submit the same sitemap.
 
 ## 7. Google Analytics and conversions
 
-1. Create a GA4 property and a Web data stream for `https://shahinismail.com`.
+1. Create a GA4 property and a Web data stream for `https://arsdigi.live`.
 2. Put the measurement ID in `NEXT_PUBLIC_GA_ID` and deploy again.
 3. Visitors are asked first. Analytics loads only after **Accept**, so numbers will be lower than real traffic.
 4. A confirmed enquiry sends the event `generate_lead`. Mark it as a **key event** in Analytics. Form contents are never sent.
@@ -115,7 +115,7 @@ Follow "Contact form" in the main README on the live site: submit once, click th
 - Structured data: https://search.google.com/test/rich-results and https://validator.schema.org
 - Speed: https://pagespeed.web.dev
 - Shared links: paste a page into a LinkedIn or WhatsApp message to yourself.
-- `https://shahinismail.com/robots.txt`, `/sitemap.xml` and `/llms.txt` should open. Some hosts and firewalls can block AI crawlers
+- `https://arsdigi.live/robots.txt`, `/sitemap.xml` and `/llms.txt` should open. Some hosts and firewalls can block AI crawlers
   even when robots.txt allows them, so look at the host's bot settings.
 
 ## AI crawlers

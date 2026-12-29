@@ -3,8 +3,8 @@ export const site = {
   name: "ARS Digital",
   owner: "Abdul Rahman Shahin",
   concept: "RISE",
-  domain: "shahinismail.com",
-  url: "https://shahinismail.com",
+  domain: "arsdigi.live",
+  url: "https://arsdigi.live",
   email: "shahinibnismail631@gmail.com",
   /** With the country code. Use null to turn the WhatsApp button off. */
   whatsapp: "91 84314 67086" as string | null,

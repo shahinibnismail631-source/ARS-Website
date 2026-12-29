@@ -231,7 +231,7 @@ export const blogFaqs: Faq[] = [
   {
     question: "How can I stay updated?",
     answer:
-      "Add shahinismail.com/blog/rss.xml to any RSS reader and new articles will appear there. You can also bookmark the blog page, where the latest articles come first.",
+      `Add ${site.domain}/blog/rss.xml to any RSS reader and new articles will appear there. You can also bookmark the blog page, where the latest articles come first.`,
   },
 ];
 

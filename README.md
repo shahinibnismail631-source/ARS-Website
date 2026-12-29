@@ -1,7 +1,7 @@
 # ARS Digital
 
 The portfolio and business website of **Abdul Rahman Shahin**, a strategic digital marketer, SEO and GEO specialist and graphic designer
-who works under the name **ARS Digital**. It will be published at https://shahinismail.com.
+who works under the name **ARS Digital**. It will be published at https://arsdigi.live.
 
 ## About this project
 
@@ -241,7 +241,7 @@ If you change that address, activate the form again.
 6. Submit another test enquiry. The page should now show the success message.
 7. Verify that the notification reaches the inbox, then press Reply and check that it is addressed to the visitor.
 
-Repeat these steps on https://shahinismail.com after launch, because FormSubmit may ask you to confirm a new website address.
+Repeat these steps on https://arsdigi.live after launch, because FormSubmit may ask you to confirm a new website address.
 Do not treat the form as working until step 7 has succeeded on the live site.
 
 ### Settings
